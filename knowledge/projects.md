@@ -1,8 +1,36 @@
 # Projects
 
-The projects Elle Brauchle shows on this site. Five are listed on the Projects
-page, each with its own page behind the card; the site itself is a sixth.
-Last updated 2026-11-02.
+The projects Elle Brauchle shows on this site. Six are listed on the Projects
+page; five have their own page behind the card, and VisuALL, the newest, is a
+card only so far. The site itself is a seventh project.
+Last updated 2026-11-11.
+
+## VisuALL: see a renovation or remodel before you commit to it
+
+VisuALL is the newest thing Elle is building. Picturing a space differently
+than it looks today is hard. Some people can look at a floor plan and see the
+finished room right away; many people cannot, and that makes renovating harder
+than it needs to be, because you end up making big decisions about something
+you have not been able to visualize yet.
+
+VisuALL does the visualizing for you, so that anyone going into a renovation,
+remodel or redesign feels sure about what they are choosing, and has something
+they can show a partner or a contractor instead of trying to explain it in
+words.
+
+## VisuALL: how it works, scanning a room into a 3D model
+
+You scan your room with your iPhone, or type in the measurements, and it
+becomes a 3D model of your own space. From there you try out ideas and see
+them right away: take down a wall, add a window, move a doorway, or paint the
+walls a color you have been considering. You can save multiple versions of a
+room and compare them side by side until one feels right.
+
+## VisuALL: how it is being built
+
+Elle is designing VisuALL in Figma and building it with React and Three.js.
+There is no public repo or live link yet, and no detail page for it on this
+site: on the Projects page it is a card with a write-up, not a link.
 
 ## The Curated Shelf: recommendations from friends in one place
 
@@ -125,9 +153,11 @@ Vercel. The "Curious?" chat in the corner is part of it.
 
 ## Case studies and code
 
-There are no written case studies on the site yet, and no project links to its
-own page. The Projects page links to Elle's GitHub profile at
-github.com/ellebrauchle, which is the only code link published.
+Five of the six project cards link to a page of their own: hackachusetts.html,
+petal-ping.html, curated-shelf.html, envelopes.html and task-nest.html. VisuALL
+is the exception and has no page yet. The Projects page also links to Elle's
+GitHub profile at github.com/ellebrauchle; the published code links are Petal
+Ping's and The Curated Shelf's.
 
 ## What Elle is building at Sloan
 

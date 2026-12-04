@@ -139,6 +139,15 @@ a manual spreadsheet into a hands-off system for staying on budget.
 
 Its page on the site is envelopes.html. There is no public repo for it yet.
 
+## Envelopes: the demo video, walkthrough and screen recording
+
+The Envelopes page, envelopes.html, carries a video: a walkthrough, demo or
+screen recording about nine and a half minutes long in which Elle shows the
+sheet itself, the rules that categorize each charge, and the email alerts.
+It is the only video on the site. Visitors can watch it on the Envelopes
+page; it does not play on its own, so press play. There is no YouTube link
+for it, and no transcript.
+
 ## Project C is the old name for Envelopes
 
 The card now called Envelopes was labelled "Project C" while the project was

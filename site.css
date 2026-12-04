@@ -506,6 +506,29 @@ a.project:hover .project-thumb { transform: translateY(-3px); }
   margin-top: 10px;
 }
 
+/* A demo recording on a case-study page. Like the screenshots it sits outside
+   .case-body so it can use the full page width, but it stays on one row and
+   holds its 16:9 shape rather than joining the two-column grid. */
+.case-video {
+  margin: 0;
+  padding-bottom: clamp(40px, 7vw, 80px);
+}
+
+.case-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.case-video figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
 .pill-solid {
   background: var(--sunset);
   border-color: var(--sunset);

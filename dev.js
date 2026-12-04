@@ -122,14 +122,62 @@ function serveStatic(req, res) {
 
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) return notFound(res);
-    res.statusCode = 200;
     res.setHeader('content-type', TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream');
-    res.setHeader('content-length', stat.size);
+
+    // Vercel's CDN answers byte-range requests, which is how a browser seeks
+    // inside a video without downloading the whole thing. Without the same
+    // here, the Envelopes walkthrough plays from the start but will not scrub,
+    // so local preview would lie about a page that works in production.
+    res.setHeader('accept-ranges', 'bytes');
+    const range = req.method === 'GET' && /^bytes=/.test(req.headers.range || '')
+      ? parseRange(req.headers.range, stat.size)
+      : null;
+
+    if (range === 'unsatisfiable') {
+      res.statusCode = 416;
+      res.setHeader('content-range', 'bytes */' + stat.size);
+      return res.end();
+    }
+
+    if (range) {
+      res.statusCode = 206;
+      res.setHeader('content-range', `bytes ${range.start}-${range.end}/${stat.size}`);
+      res.setHeader('content-length', range.end - range.start + 1);
+    } else {
+      res.statusCode = 200;
+      res.setHeader('content-length', stat.size);
+    }
+
     if (req.method === 'HEAD') return res.end();
-    const stream = fs.createReadStream(filePath);
+    const stream = fs.createReadStream(filePath, range ? { start: range.start, end: range.end } : undefined);
     stream.on('error', () => { if (!res.headersSent) notFound(res); else res.destroy(); });
     stream.pipe(res);
   });
+}
+
+// A single "bytes=start-end" range, which is all a browser sends for video.
+// Returns null when the header is one we do not handle (several ranges, say),
+// in which case the caller just sends the whole file, as a server may.
+function parseRange(header, size) {
+  const spec = header.slice(6);
+  if (spec.includes(',')) return null;
+  const m = /^(\d*)-(\d*)$/.exec(spec.trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+
+  let start, end;
+  if (m[1] === '') {
+    // "-500" means the last 500 bytes.
+    const len = Number(m[2]);
+    if (len === 0) return 'unsatisfiable';
+    start = Math.max(0, size - len);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+  if (start > end || start >= size) return 'unsatisfiable';
+  return { start, end };
 }
 
 // ---------- shim for the Vercel-style handler ----------
